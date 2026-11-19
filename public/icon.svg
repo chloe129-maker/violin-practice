@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4552a"/>
+      <stop offset="1" stop-color="#7a3116"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- body -->
+  <path d="M256 185 C300 185 330 200 330 235 C330 265 300 270 300 300 C300 330 345 335 345 385 C345 430 300 452 256 452 C212 452 167 430 167 385 C167 335 212 330 212 300 C212 270 182 265 182 235 C182 200 212 185 256 185 Z" fill="#f6e3c6"/>
+  <!-- f-holes -->
+  <path d="M222 335 C214 350 230 362 220 382" stroke="#7a3116" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M290 335 C298 350 282 362 292 382" stroke="#7a3116" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- neck + fingerboard -->
+  <rect x="243" y="78" width="26" height="232" rx="10" fill="#2a1a10"/>
+  <!-- scroll -->
+  <circle cx="256" cy="66" r="20" fill="#f6e3c6"/>
+  <circle cx="256" cy="66" r="8" fill="#b4552a"/>
+  <rect x="228" y="92" width="14" height="8" rx="3" fill="#f6e3c6"/>
+  <rect x="270" y="92" width="14" height="8" rx="3" fill="#f6e3c6"/>
+  <rect x="228" y="112" width="14" height="8" rx="3" fill="#f6e3c6"/>
+  <rect x="270" y="112" width="14" height="8" rx="3" fill="#f6e3c6"/>
+  <!-- tailpiece -->
+  <path d="M246 388 L266 388 L272 440 L240 440 Z" fill="#2a1a10"/>
+  <!-- bridge -->
+  <rect x="232" y="352" width="48" height="7" rx="3" fill="#7a3116"/>
+  <!-- strings -->
+  <g stroke="#f9f1e3" stroke-width="2">
+    <line x1="250" y1="86" x2="248" y2="390"/>
+    <line x1="254" y1="86" x2="253.5" y2="390"/>
+    <line x1="258" y1="86" x2="258.5" y2="390"/>
+    <line x1="262" y1="86" x2="264" y2="390"/>
+  </g>
+</svg>
