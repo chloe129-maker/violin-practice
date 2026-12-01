@@ -1,8 +1,10 @@
-import { abc, type Unit } from '../types';
+import { abc, N, STAGE_1, type Unit } from '../types';
 
 export const u3: Unit = {
   id: 'u3',
   number: 3,
+  stage: STAGE_1,
+  newNotes: [N.G3, N.D4, N.A4, N.E5],
   title: '空弦的音名与拨弦',
   summary: '认识 G D A E 四根空弦的声音，学会拨弦（pizz.）。',
   lessons: [

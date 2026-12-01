@@ -1,8 +1,10 @@
-import type { Unit } from '../types';
+import { STAGE_1, type Unit } from '../types';
 
 export const u2: Unit = {
   id: 'u2',
   number: 2,
+  stage: STAGE_1,
+  newNotes: [],
   title: '持弓',
   summary: '先用铅笔练手型，再换成真的弓。',
   lessons: [

@@ -1,8 +1,10 @@
-import type { Unit } from '../types';
+import { STAGE_1, type Unit } from '../types';
 
 export const u1: Unit = {
   id: 'u1',
   number: 1,
+  stage: STAGE_1,
+  newNotes: [],
   title: '姿势与架琴',
   summary: '站姿、休息位，以及怎样把琴放到肩上。',
   lessons: [

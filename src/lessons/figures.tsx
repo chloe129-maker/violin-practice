@@ -1,4 +1,4 @@
-import type { FigureId } from './types';
+import type { FigureId, FingerPattern, StringName } from './types';
 
 const WOOD = '#c47a3f';
 const WOOD_DARK = '#8f4f22';
@@ -222,6 +222,107 @@ function StringLevels() {
         );
       })}
     </svg>
+  );
+}
+
+// ---------- Fingerboard chart ----------
+
+const STRING_X: Record<StringName, number> = { G: 110, D: 160, A: 210, E: 260 };
+/** Note names by semitones above each open string (first position). */
+const FINGER_NOTES: Record<StringName, Record<number, string>> = {
+  G: { 2: 'A', 3: 'B♭', 4: 'B', 5: 'C', 7: 'D' },
+  D: { 2: 'E', 3: 'F', 4: 'F♯', 5: 'G', 7: 'A' },
+  A: { 2: 'B', 3: 'C', 4: 'C♯', 5: 'D', 7: 'E' },
+  E: { 2: 'F♯', 3: 'G', 4: 'G♯', 5: 'A', 7: 'B' },
+};
+const NUT_Y = 60;
+/** Distance from the nut for a note `n` semitones above the open string (real string physics, scaled). */
+const fretY = (n: number) => NUT_Y + 1170 * (1 - Math.pow(2, -n / 12));
+
+export function FingerChart({
+  strings,
+  fingers = [1, 2, 3],
+  pattern = 'high2',
+  caption,
+}: {
+  strings: StringName[];
+  fingers?: number[];
+  pattern?: FingerPattern | Partial<Record<StringName, FingerPattern>>;
+  caption?: string;
+}) {
+  const patternOf = (s: StringName): FingerPattern => (typeof pattern === 'string' ? pattern : pattern[s] ?? 'high2');
+  const used = new Set(strings.map(patternOf));
+  const mixed = used.has('both') || (used.has('high2') && used.has('low2'));
+
+  // (finger, semitones above open string, is it a low 2?)
+  type Spot = { finger: number; n: number; low: boolean };
+  const spotsFor = (p: FingerPattern): Spot[] => {
+    const out: Spot[] = [];
+    for (const f of fingers) {
+      if (f === 1) out.push({ finger: 1, n: 2, low: false });
+      if (f === 2 && p !== 'low2') out.push({ finger: 2, n: 4, low: false });
+      if (f === 2 && p !== 'high2') out.push({ finger: 2, n: 3, low: true });
+      if (f === 3) out.push({ finger: 3, n: 5, low: false });
+      if (f === 4) out.push({ finger: 4, n: 7, low: false });
+    }
+    return out;
+  };
+  // Tape lines: every position used on any shown string.
+  const spots = [...new Map(strings.flatMap((s) => spotsFor(patternOf(s))).map((x) => [x.n, x])).values()].sort((a, b) => a.n - b.n);
+  const bottom = fretY(fingers.includes(4) ? 7 : 5) + 44;
+  const label = (s: Spot) => (s.finger === 2 && mixed ? (s.low ? '低 2 指' : '高 2 指') : `${s.finger} 指`);
+  const only = !mixed ? [...used][0] : null;
+  const half = only === 'high2' && fingers.includes(2) && fingers.includes(3) ? [4, 5] : only === 'low2' && fingers.includes(1) && fingers.includes(2) ? [2, 3] : null;
+
+  return (
+    <figure className="figure">
+      <svg viewBox={`0 0 380 ${bottom + 10}`} className="figure-svg finger-chart" role="img" aria-label={`指位图：${strings.join('、')} 弦`}>
+        <rect x={76} y={NUT_Y} width={218} height={bottom - NUT_Y} rx={6} fill={EBONY} stroke="#6b5442" strokeWidth={1.5} />
+        <rect x={72} y={NUT_Y - 7} width={226} height={8} rx={2} fill="#e8dcc4" />
+        {spots.map((s) => (
+          <g key={`${s.finger}-${s.n}`}>
+            <line x1={76} x2={294} y1={fretY(s.n)} y2={fretY(s.n)} className="fig-tape" />
+            <text x={304} y={fretY(s.n) + 5} className="fig-small">
+              {label(s)}
+            </text>
+          </g>
+        ))}
+        {(Object.keys(STRING_X) as StringName[]).map((name) => {
+          const on = strings.includes(name);
+          return (
+            <g key={name} opacity={on ? 1 : 0.35}>
+              <line x1={STRING_X[name]} x2={STRING_X[name]} y1={NUT_Y - 4} y2={bottom} stroke={STRING} strokeWidth={name === 'G' ? 2.6 : name === 'E' ? 1.2 : 1.8} />
+              <text x={STRING_X[name]} y={NUT_Y - 18} textAnchor="middle" className="fig-label">
+                {name}
+              </text>
+              {on &&
+                spotsFor(patternOf(name)).map((s) => (
+                  <g key={`${s.finger}-${s.n}`} className={s.low && mixed ? 'fig-finger low' : 'fig-finger'}>
+                    <circle cx={STRING_X[name]} cy={fretY(s.n)} r={17} />
+                    <text x={STRING_X[name]} y={fretY(s.n) + 5} textAnchor="middle">
+                      {FINGER_NOTES[name][s.n]}
+                    </text>
+                  </g>
+                ))}
+            </g>
+          );
+        })}
+        {half && (
+          <g className="fig-range strong">
+            <line x1={60} x2={60} y1={fretY(half[0])} y2={fretY(half[1])} />
+            <line x1={56} x2={66} y1={fretY(half[0])} y2={fretY(half[0])} />
+            <line x1={56} x2={66} y1={fretY(half[1])} y2={fretY(half[1])} />
+            <text x={50} y={(fretY(half[0]) + fretY(half[1])) / 2 - 4} textAnchor="end" className="fig-small">
+              半音
+            </text>
+            <text x={50} y={(fretY(half[0]) + fretY(half[1])) / 2 + 14} textAnchor="end" className="fig-small">
+              靠紧
+            </text>
+          </g>
+        )}
+      </svg>
+      <figcaption>{caption ?? '从你拉琴时的视角看指板（琴头在上）。圆点是手指按的位置，里面是发出的音。'}</figcaption>
+    </figure>
   );
 }
 

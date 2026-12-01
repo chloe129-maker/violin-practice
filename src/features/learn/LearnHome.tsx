@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { UNITS, ALL_LESSONS, nextLesson } from '../../lessons';
 import { exportBackup, importBackup, progressStore, setManyDone } from '../../state/progress';
 import { useStore } from '../../state/store';
@@ -7,11 +7,41 @@ import { Tip } from '../../ui/controls';
 import { IconCheck } from '../../ui/icons';
 import { DroneButton } from './blocks';
 
+/** The daily warm-up grows with the learner: long bows → finger notes → scales. */
+function warmUpFor(unit: number): { title: string; text: string; drones: { midi: number; label: string }[] } {
+  if (unit < 8) {
+    return { title: '长弓配持续音', text: 'D 弦和 A 弦，每弓 4 拍。', drones: [{ midi: 62, label: 'D 持续音' }, { midi: 69, label: 'A 持续音' }] };
+  }
+  if (unit === 8) {
+    return { title: '手指配持续音', text: '开 D 持续音，慢慢拉 D、E、F♯、G，每个音 4 拍，听音准。', drones: [{ midi: 62, label: 'D 持续音' }] };
+  }
+  if (unit <= 10) {
+    return { title: '音阶配持续音', text: 'D 大调音阶，每个音 2 拍，上行再下行。', drones: [{ midi: 62, label: 'D 持续音' }] };
+  }
+  if (unit === 11) {
+    return { title: '音阶配持续音', text: 'D 大调和 G 大调音阶，每个音 2 拍。', drones: [{ midi: 62, label: 'D 持续音' }, { midi: 55, label: 'G 持续音' }] };
+  }
+  if (unit === 12) {
+    return { title: '音阶配持续音', text: 'D、G、A 大调音阶轮流，每天一个，每个音 2 拍。', drones: [{ midi: 62, label: 'D 持续音' }, { midi: 55, label: 'G 持续音' }, { midi: 69, label: 'A 持续音' }] };
+  }
+  return {
+    title: '音阶配持续音',
+    text: 'D、G、A、C 大调音阶轮流，每天一个。先慢（每音 2 拍），再用连弓。',
+    drones: [
+      { midi: 62, label: 'D 持续音' },
+      { midi: 55, label: 'G 持续音' },
+      { midi: 69, label: 'A 持续音' },
+      { midi: 60, label: 'C 持续音' },
+    ],
+  };
+}
+
 export function LearnHome() {
   const p = useStore(progressStore);
   const next = nextLesson(p.done);
   const doneCount = ALL_LESSONS.filter((x) => p.done[x.lesson.id]).length;
   const lastDone = [...ALL_LESSONS].reverse().find((x) => p.done[x.lesson.id]);
+  const warmUp = warmUpFor(next?.unit.number ?? 99);
   const fileRef = useRef<HTMLInputElement>(null);
   const [importMsg, setImportMsg] = useState<string | null>(null);
 
@@ -41,7 +71,7 @@ export function LearnHome() {
         </a>
       ) : (
         <Tip tone="good" title="全部完成！">
-          空弦阶段的课都学完了。学到按指以后，告诉 Claude 你在教材的哪里，就会加上新的单元。
+          所有课程都学完了！学到新内容时，告诉 Claude 你在练什么，就可以继续加课。
         </Tip>
       )}
 
@@ -55,10 +85,11 @@ export function LearnHome() {
             <b>姿势检查</b>（2 分钟）：对着镜子架琴、持弓，放松肩膀。
           </li>
           <li>
-            <b>长弓配持续音</b>（5 分钟）：D 弦和 A 弦，每弓 4 拍。
+            <b>{warmUp.title}</b>（5 分钟）：{warmUp.text}
             <div className="inline-tools">
-              <DroneButton midi={62} label="D 持续音" />
-              <DroneButton midi={69} label="A 持续音" />
+              {warmUp.drones.map((d) => (
+                <DroneButton key={d.midi} midi={d.midi} label={d.label} />
+              ))}
             </div>
           </li>
           <li>
@@ -75,11 +106,14 @@ export function LearnHome() {
 
       <h2 className="section-title">学习路径</h2>
       <div className="units">
-        {UNITS.map((u) => {
+        {UNITS.map((u, i) => {
           const total = u.lessons.length;
           const done = u.lessons.filter((l) => p.done[l.id]).length;
+          const newStage = i === 0 || UNITS[i - 1].stage !== u.stage;
           return (
-            <section key={u.id} className={`card unit ${done === total ? 'complete' : ''}`}>
+            <Fragment key={u.id}>
+              {newStage && <h3 className="stage-title">{u.stage}</h3>}
+            <section className={`card unit ${done === total ? 'complete' : ''}`}>
               <header className="unit-head">
                 <span className="unit-num">{u.number}</span>
                 <div>
@@ -111,6 +145,7 @@ export function LearnHome() {
                 </button>
               )}
             </section>
+            </Fragment>
           );
         })}
       </div>

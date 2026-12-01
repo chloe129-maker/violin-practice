@@ -1,8 +1,10 @@
-import { abc, type Unit } from '../types';
+import { abc, STAGE_1, type Unit } from '../types';
 
 export const u7: Unit = {
   id: 'u7',
   number: 7,
+  stage: STAGE_1,
+  newNotes: [],
   title: '换弦',
   summary: '四根弦的弓的高度，在相邻的弦之间换弦，用上全部四根空弦。',
   lessons: [
@@ -127,7 +129,7 @@ export const u7: Unit = {
           type: 'tip',
           tone: 'good',
           title: '下一步：左手按指',
-          md: '接下来通常是在 D 弦上放第一指（发出 E 音）、第二指、第三指，然后在 A 弦上也这样做。学到这里时，告诉 Claude 你在教材的哪一部分，app 会加上新的课程单元。',
+          md: '接下来通常是在 D 弦上放第一指（发出 E 音）、第二指、第三指，然后在 A 弦上也这样做。下一个单元就从 D 弦上的第一指开始。',
         },
         { type: 'askTeacher', items: ['我可以开始学左手按指了吗？', '我的基础还有哪里需要加强？'] },
       ],

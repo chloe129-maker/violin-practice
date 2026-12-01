@@ -1,4 +1,4 @@
-import { abc, type Unit } from '../types';
+import { abc, STAGE_1, type Unit } from '../types';
 
 const playAlong = [
   '先听一遍示范，眼睛跟着高亮的音符。',
@@ -10,6 +10,8 @@ const playAlong = [
 export const u6: Unit = {
   id: 'u6',
   number: 6,
+  stage: STAGE_1,
+  newNotes: [],
   title: '空弦节奏练习（跟伴奏）',
   summary: '用 D、A 空弦拉各种节奏，配上钢琴伴奏。',
   lessons: [

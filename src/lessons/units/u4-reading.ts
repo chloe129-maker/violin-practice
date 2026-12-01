@@ -1,8 +1,10 @@
-import { abc, type Unit } from '../types';
+import { abc, STAGE_1, type Unit } from '../types';
 
 export const u4: Unit = {
   id: 'u4',
   number: 4,
+  stage: STAGE_1,
+  newNotes: [],
   title: '读谱入门',
   summary: '五线谱、空弦在谱上的位置、音符和休止符的长短、拍号与数拍子。',
   lessons: [

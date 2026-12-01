@@ -1,8 +1,10 @@
-import { abc, type Unit } from '../types';
+import { abc, STAGE_1, type Unit } from '../types';
 
 export const u5: Unit = {
   id: 'u5',
   number: 5,
+  stage: STAGE_1,
+  newNotes: [],
   title: '运弓',
   summary: '接触点、弓的分段、下弓与上弓、长弓。',
   lessons: [

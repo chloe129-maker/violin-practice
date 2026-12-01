@@ -1,6 +1,6 @@
 import { marked } from 'marked';
 import type { Block } from '../../lessons/types';
-import { Figure } from '../../lessons/figures';
+import { Figure, FingerChart } from '../../lessons/figures';
 import { drone } from '../../audio/drone';
 import { metronome } from '../../audio/metronome';
 import { settingsStore } from '../../state/settings';
@@ -92,6 +92,8 @@ export function BlockView({ block, lessonId, index }: { block: Block; lessonId: 
       );
     case 'figure':
       return <Figure id={block.figure} caption={block.caption} />;
+    case 'fingers':
+      return <FingerChart strings={block.strings} fingers={block.fingers} pattern={block.pattern} caption={block.caption} />;
     case 'score':
       return <ScorePlayer abc={block.abc} bpm={block.bpm} title={block.title} note={block.note} />;
     case 'drone':

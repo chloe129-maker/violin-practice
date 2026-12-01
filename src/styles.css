@@ -1305,6 +1305,27 @@ input[type='range'] {
 .fig-string {
   fill: var(--text-2);
 }
+.fig-tape {
+  stroke: #f3e6cc;
+  stroke-width: 3;
+  opacity: 0.55;
+}
+.fig-finger circle {
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.fig-finger.low circle {
+  fill: var(--teacher);
+}
+.fig-finger text {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+.finger-chart {
+  max-height: 460px;
+}
 .fig-string.on {
   fill: var(--accent);
 }
@@ -1453,4 +1474,12 @@ input[type='range'] {
   .string-row {
     gap: 6px;
   }
+}
+
+.stage-title {
+  grid-column: 1 / -1;
+  margin: 10px 0 -2px;
+  font-size: 0.95rem;
+  color: var(--accent);
+  letter-spacing: 0.02em;
 }
