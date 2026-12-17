@@ -33,6 +33,7 @@ E 弦又细又高，声音容易尖。弓的**重量轻一点**，弓要走直�
           bpm: 60,
         },
         { type: 'steps', title: '检查音准', items: checkPitch },
+        { type: 'pitchCheck', notes: ['E-1', 'E-2H', 'E-3'] },
         {
           type: 'tip',
           tone: 'good',
@@ -59,6 +60,7 @@ E 弦又细又高，声音容易尖。弓的**重量轻一点**，弓要走直�
           bpm: 60,
         },
         { type: 'drone', midi: N.A4, label: '开 A 持续音，配着拉音阶' },
+        { type: 'pitchDrill', drill: 'a-major' },
         { type: 'checklist', items: ['我知道三个 ♯ 的调号是 A 大调', 'A 大调音阶上行、下行都准', 'G♯ 没有偏低'] },
       ],
     },

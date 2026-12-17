@@ -19,6 +19,10 @@ export type Block =
   | { type: 'drone'; midi: number; label: string }
   | { type: 'metronome'; bpm: number; meter?: MeterId; label?: string }
   | { type: 'tuner'; label?: string }
+  /** Inline intonation check for a few notes (ids from music/fingering, e.g. "D-2H"). */
+  | { type: 'pitchCheck'; notes: string[] }
+  /** Inline scale drill (id from music/drills). */
+  | { type: 'pitchDrill'; drill: string }
   /** Numbered practice steps (inline markdown). */
   | { type: 'steps'; title?: string; items: string[] }
   /** Self-check list the learner can tick. */

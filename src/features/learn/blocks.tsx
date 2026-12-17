@@ -11,6 +11,11 @@ import { href } from '../../router';
 import { Tip } from '../../ui/controls';
 import { IconCheck, IconPlay, IconStop } from '../../ui/icons';
 import { ScorePlayer } from './ScorePlayer';
+import { useState } from 'react';
+import { spot } from '../../music/fingering';
+import { NoteChips } from '../intonation/NotePicker';
+import { PitchDrill } from '../intonation/PitchDrill';
+import { TargetTuner } from '../intonation/TargetTuner';
 
 const md = (s: string) => ({ __html: marked.parse(s, { async: false }) as string });
 const mdInline = (s: string) => ({ __html: marked.parseInline(s, { async: false }) as string });
@@ -80,6 +85,18 @@ function Checklist({ lessonId, blockIndex, title, items }: { lessonId: string; b
   );
 }
 
+/** Pick one of the lesson's new notes and check it live. */
+function NoteCheck({ ids }: { ids: string[] }) {
+  const [id, setId] = useState(ids[0]);
+  return (
+    <div className="note-check">
+      <span className="eyebrow">音准检查</span>
+      {ids.length > 1 && <NoteChips ids={ids} value={id} onChange={setId} />}
+      <TargetTuner target={spot(id)} compact />
+    </div>
+  );
+}
+
 export function BlockView({ block, lessonId, index }: { block: Block; lessonId: string; index: number }) {
   switch (block.type) {
     case 'text':
@@ -92,6 +109,15 @@ export function BlockView({ block, lessonId, index }: { block: Block; lessonId: 
       );
     case 'figure':
       return <Figure id={block.figure} caption={block.caption} />;
+    case 'pitchCheck':
+      return <NoteCheck ids={block.notes} />;
+    case 'pitchDrill':
+      return (
+        <div className="lesson-drill">
+          <span className="eyebrow">音准闯关</span>
+          <PitchDrill id={block.drill} />
+        </div>
+      );
     case 'fingers':
       return <FingerChart strings={block.strings} fingers={block.fingers} pattern={block.pattern} caption={block.caption} />;
     case 'score':

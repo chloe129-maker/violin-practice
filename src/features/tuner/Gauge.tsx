@@ -10,11 +10,11 @@ function point(deg: number, r = R) {
 
 const centsToDeg = (c: number) => (Math.max(-50, Math.min(50, c)) / 50) * MAX_DEG;
 
-export function Gauge({ cents, active }: { cents: number | null; active: boolean }) {
-  const inTune = active && cents !== null && Math.abs(cents) <= 5;
+export function Gauge({ cents, active, tolerance = 5 }: { cents: number | null; active: boolean; tolerance?: number }) {
+  const inTune = active && cents !== null && Math.abs(cents) <= tolerance;
   const deg = cents === null ? 0 : centsToDeg(cents);
-  const [zx1, zy1] = point(centsToDeg(-5));
-  const [zx2, zy2] = point(centsToDeg(5));
+  const [zx1, zy1] = point(centsToDeg(-tolerance));
+  const [zx2, zy2] = point(centsToDeg(tolerance));
   const [ax1, ay1] = point(-MAX_DEG);
   const [ax2, ay2] = point(MAX_DEG);
 

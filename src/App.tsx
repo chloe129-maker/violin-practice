@@ -9,11 +9,13 @@ import { metronome } from './audio/metronome';
 import { settingsStore } from './state/settings';
 import { useStore } from './state/store';
 import { noteName } from './music/notes';
-import { IconDrone, IconLearn, IconMetronome, IconStop, IconTuner } from './ui/icons';
+import { IconDrone, IconLearn, IconMetronome, IconStop, IconTarget, IconTuner } from './ui/icons';
+import { IntonationPage } from './features/intonation/IntonationPage';
 
 const TABS: { route: Route; label: string; icon: () => React.JSX.Element }[] = [
   { route: { name: 'learn' }, label: '学习', icon: IconLearn },
   { route: { name: 'tuner' }, label: '调音器', icon: IconTuner },
+  { route: { name: 'intonation' }, label: '音准', icon: IconTarget },
   { route: { name: 'drone' }, label: '持续音', icon: IconDrone },
   { route: { name: 'metronome' }, label: '节拍器', icon: IconMetronome },
 ];
@@ -67,6 +69,9 @@ export function App() {
       break;
     case 'metronome':
       page = <MetronomePage />;
+      break;
+    case 'intonation':
+      page = <IntonationPage />;
       break;
     default:
       page = <LearnHome />;

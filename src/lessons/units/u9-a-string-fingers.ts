@@ -29,6 +29,7 @@ export const u9: Unit = {
           bpm: 60,
         },
         { type: 'steps', title: '检查音准', items: checkPitch },
+        { type: 'pitchCheck', notes: ['A-1', 'A-2H', 'A-3'] },
         {
           type: 'tip',
           tone: 'good',
@@ -71,6 +72,7 @@ export const u9: Unit = {
             '能拉准以后，再拉上面一行四分音符的音阶，上行下行连起来。',
           ],
         },
+        { type: 'pitchDrill', drill: 'd-major' },
         { type: 'checklist', items: ['我知道两个 ♯ 的调号表示 F♯ 和 C♯', 'D 大调音阶上行、下行都能拉准', 'F♯ 和 C♯ 没有偏低'] },
       ],
     },

@@ -33,6 +33,7 @@ G 弦最粗，手指要**按到底**，左手手肘再往右（往琴的下面�
           bpm: 60,
         },
         { type: 'steps', title: '检查音准', items: checkPitch },
+        { type: 'pitchCheck', notes: ['G-1', 'G-2H', 'G-3'] },
         {
           type: 'tip',
           tone: 'good',
@@ -59,6 +60,7 @@ G 弦最粗，手指要**按到底**，左手手肘再往右（往琴的下面�
           bpm: 60,
         },
         { type: 'drone', midi: N.G3, label: '开 G 持续音，配着拉音阶' },
+        { type: 'pitchDrill', drill: 'g-major-low' },
         { type: 'checklist', items: ['我知道一个 ♯ 的调号是 G 大调', 'G 大调音阶上行、下行都准', '从 G 弦换到 D 弦时，弓的高度换得干净'] },
       ],
     },

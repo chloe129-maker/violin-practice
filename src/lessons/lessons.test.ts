@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import abcjs from 'abcjs';
 import { ALL_LESSONS, UNITS } from './index';
 import { noteName } from '../music/notes';
+import { spot } from '../music/fingering';
+import { drill, DRILLS } from '../music/drills';
 
 describe('lesson content', () => {
   it('has unique lesson ids', () => {
@@ -37,6 +39,21 @@ describe('lesson content', () => {
       allowedByUnit.set(u.number, new Set(acc));
     }
   }
+
+  it('pitch checks and drills only use notes taught by then', () => {
+    for (const { lesson, unit } of ALL_LESSONS) {
+      const allowed = allowedByUnit.get(unit.number)!;
+      for (const b of lesson.blocks) {
+        const ids = b.type === 'pitchCheck' ? b.notes : b.type === 'pitchDrill' ? drill(b.drill).steps : [];
+        for (const id of ids) expect(allowed.has(spot(id).midi), `${lesson.id}: ${id}`).toBe(true);
+        if (b.type === 'pitchDrill') expect(drill(b.drill).unit, `${lesson.id}: drill unit`).toBeLessThanOrEqual(unit.number);
+      }
+    }
+    for (const d of DRILLS) {
+      const allowed = allowedByUnit.get(d.unit)!;
+      for (const id of d.steps) expect(allowed.has(spot(id).midi), `${d.id}: ${id}`).toBe(true);
+    }
+  });
 
   it('the note check really catches untaught notes', () => {
     // F♯4 is taught in unit 8, so it must not be allowed in unit 3.

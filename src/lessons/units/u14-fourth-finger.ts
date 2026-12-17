@@ -39,6 +39,7 @@ export const u14: Unit = {
           bpm: 60,
           note: '第 2、6 小节：先用四指拉，再拉空弦。两个声音应该完全一样，不准时会听到「哇哇」的拍音。',
         },
+        { type: 'pitchCheck', notes: ['G-4', 'D-4', 'A-4'] },
         {
           type: 'steps',
           items: [
@@ -69,6 +70,8 @@ export const u14: Unit = {
           bpm: 66,
           note: 'A 不再用空弦，而是 D 弦四指。这样整个音阶只在 D 弦和 A 弦之间换一次弦。',
         },
+        { type: 'pitchCheck', notes: ['E-4'] },
+        { type: 'pitchDrill', drill: 'fourth' },
         {
           type: 'tip',
           tone: 'teacher',

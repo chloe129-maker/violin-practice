@@ -73,7 +73,7 @@ export const u8: Unit = {
           bpm: 60,
         },
         { type: 'steps', title: '检查音准', items: checkPitch },
-        { type: 'tuner', label: '打开调音器检查 E' },
+        { type: 'pitchCheck', notes: ['D-1'] },
         {
           type: 'tip',
           tone: 'good',
@@ -113,6 +113,7 @@ export const u8: Unit = {
           note: '你的第一首有手指的曲子！',
         },
         { type: 'steps', title: '检查音准', items: checkPitch },
+        { type: 'pitchCheck', notes: ['D-1', 'D-2H'] },
         {
           type: 'checklist',
           items: ['F♯ 用调音器检查是准的', '二指放下时，一指可以继续留在弦上', '能跟着伴奏拉「热十字包」'],
@@ -137,6 +138,8 @@ export const u8: Unit = {
           bpm: 60,
           note: '第 2 小节的 A 是空 A 弦。',
         },
+        { type: 'steps', title: '检查音准', items: checkPitch },
+        { type: 'pitchCheck', notes: ['D-1', 'D-2H', 'D-3'] },
         {
           type: 'score',
           title: '玛丽有只小羊（美国童谣）',
@@ -145,6 +148,7 @@ export const u8: Unit = {
 "D"^F E D E | "D"^F F F F | "A"E E ^F E | "D"D4 |]`),
           bpm: 84,
         },
+        { type: 'pitchDrill', drill: 'd-string' },
         { type: 'steps', items: ['先慢慢拉，只看左手：每个手指都落在该落的地方。', '再打开伴奏，跟着拉。', '最后关掉示范旋律，自己拉。'] },
         {
           type: 'checklist',

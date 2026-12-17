@@ -5,7 +5,8 @@ export type Route =
   | { name: 'lesson'; id: string }
   | { name: 'tuner' }
   | { name: 'drone' }
-  | { name: 'metronome' };
+  | { name: 'metronome' }
+  | { name: 'intonation' };
 
 function parse(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/');
@@ -18,6 +19,8 @@ function parse(hash: string): Route {
       return { name: 'drone' };
     case 'metronome':
       return { name: 'metronome' };
+    case 'intonation':
+      return { name: 'intonation' };
     default:
       return { name: 'learn' };
   }

@@ -37,22 +37,27 @@ class TunerEngine {
   private raf = 0;
   /** Ignore input until this time (ms), e.g. while a reference tone plays. */
   muteUntil = 0;
+  /** Bumped by stop(): a start that was still waiting (e.g. on the permission prompt) must not attach afterwards. */
+  private generation = 0;
 
   async start() {
     if (this.runtime.get().status === 'on' && this.runtime.get().source === 'mic') return;
     this.stop();
+    const gen = this.generation;
     this.runtime.set({ status: 'starting', freq: null, level: 0, source: 'mic' });
     const ctx = await unlockAudio();
     if (!navigator.mediaDevices?.getUserMedia) {
       this.fail('这个页面拿不到麦克风。请用 https 网址打开（部署后的正式网址就可以）。');
       return;
     }
+    let stream: MediaStream;
     try {
       setAudioSessionType('play-and-record');
-      this.stream = await navigator.mediaDevices.getUserMedia({
+      stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
     } catch (e) {
+      if (gen !== this.generation) return; // stopped while waiting
       setAudioSessionType('playback');
       const name = (e as DOMException)?.name;
       if (name === 'NotAllowedError' || name === 'SecurityError') {
@@ -64,14 +69,22 @@ class TunerEngine {
       }
       return;
     }
-    const src = ctx.createMediaStreamSource(this.stream);
+    if (gen !== this.generation) {
+      // The page was left or the tuner stopped while the permission prompt was open.
+      stream.getTracks().forEach((t) => t.stop());
+      return;
+    }
+    this.stream = stream;
+    const src = ctx.createMediaStreamSource(stream);
     this.attach(src, 'mic');
   }
 
   /** Development check without a microphone: feed a violin-like test tone into the detector. */
   async startTest(freq: number) {
     this.stop();
+    const gen = this.generation;
     const ctx = await unlockAudio();
+    if (gen !== this.generation) return;
     const osc = ctx.createOscillator();
     osc.type = 'sawtooth';
     osc.frequency.value = freq;
@@ -83,7 +96,13 @@ class TunerEngine {
     this.attach(g, 'test');
   }
 
+  /** Development check: change the running test tone's pitch without a gap (like moving a finger). */
+  setTestFreq(freq: number) {
+    this.testOsc?.frequency.setValueAtTime(freq, getAudioContext().currentTime);
+  }
+
   stop() {
+    this.generation++;
     cancelAnimationFrame(this.raf);
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
@@ -153,3 +172,8 @@ class TunerEngine {
 }
 
 export const tuner = new TunerEngine();
+
+// Development check only (`?test` in the URL): lets a test drive the tuner with synthetic tones.
+if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('test')) {
+  (window as unknown as { __tuner: TunerEngine }).__tuner = tuner;
+}

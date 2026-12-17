@@ -63,3 +63,11 @@ export const IconBack = () => (
     <path d="M15 5l-7 7 7 7" />
   </svg>
 );
+
+export const IconTarget = () => (
+  <svg {...common}>
+    <circle cx="12" cy="12" r="8.5" />
+    <circle cx="12" cy="12" r="4.5" />
+    <circle cx="12" cy="12" r="1" fill="currentColor" />
+  </svg>
+);
